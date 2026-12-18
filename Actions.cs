@@ -93,6 +93,26 @@ public static class Actions
         return "Вы отдохнули. Здоровье: " + game.Player.Health + ".";
     }
 
+    // Игрок продаёт предмет из сумки торговцу за половину его цены. Ключ продавать нельзя.
+    public static string Sell(Game game, int number)
+    {
+        Player player = game.Player;
+        if (!game.Map.IsShop(player.X, player.Y))
+            return "Торговца здесь нет. Он стоит на клетке $.";
+
+        int index = number - 1;
+        Item item = player.Bag.Get(index);
+        if (item == null)
+            return "В сумке нет предмета с номером " + number + ".";
+        if (item.Kind == Item.Key)
+            return "Ключ продать нельзя.";
+
+        player.Bag.RemoveAt(index);
+        int price = item.Price / 2;
+        player.AddGold(price);
+        return "Вы продали: " + item.Name + " за " + price + " зол.";
+    }
+
     // Покупка товара номер number. Покупать можно, только стоя на клетке торговца.
     public static string Buy(Game game, int number)
     {
