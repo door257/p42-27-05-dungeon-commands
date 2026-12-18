@@ -74,6 +74,29 @@ public static class Renderer
         return text;
     }
 
+    // Список живых монстров в порядке их создания (команда monsters).
+    public static string MonstersText(Monster[] monsters)
+    {
+        string text = "Монстры: ";
+        int count = 0;
+
+        for (int i = 0; i < monsters.Length; i++)
+        {
+            Monster monster = monsters[i];
+            if (!monster.IsAlive)
+                continue;
+
+            if (count > 0)
+                text += "; ";
+            text += monster.Name + " (" + monster.X + ", " + monster.Y + ") " + monster.Health + " HP";
+            count++;
+        }
+
+        if (count == 0)
+            return "Монстров не осталось.";
+        return text + ".";
+    }
+
     // Список товаров торговца (команда shop).
     public static string ShopText(Shop shop)
     {
